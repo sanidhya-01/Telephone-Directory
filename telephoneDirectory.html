@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telephone Directory</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif; /* Fixed syntax error */
+            background: #f2f2f2;
+            text-align: center;
+        }
+        .container {
+            width: 400px;
+            margin: auto;
+            margin-top: 40px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: blue;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th, td {
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Telephone Directory</h2>
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="text" id="phone" placeholder="Enter Phone Number">
+        <br>
+        <button onclick="addContact()">Add Contact</button>
+        <hr>
+        <!-- Added oninput to trigger search as you type, plus a dedicated button -->
+        <input type="text" id="searchName" placeholder="Search Name" oninput="searchContact()">
+        <button onclick="searchContact()">Search</button>
+        
+        <div id="result"></div>
+        
+        <table id="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Phone Number</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        let contacts = {};
+
+        function addContact() {
+            let name = document.getElementById("name").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+
+            if (name === "" || phone === "") {
+                alert("Enter Name and Phone Number");
+                return;
+            }
+
+            contacts[name] = phone;
+
+            let table = document.getElementById("table");
+            let row = table.insertRow(-1);
+            row.insertCell(0).textContent = name;
+            row.insertCell(1).textContent = phone;
+
+            document.getElementById("name").value = "";
+            document.getElementById("phone").value = "";
+            alert("Contact Added");
+        }
+
+        function searchContact() {
+            let search = document.getElementById("searchName").value.trim();
+            let resultDiv = document.getElementById("result");
+
+            if (search === "") {
+                resultDiv.innerHTML = "";
+                return;
+            }
+
+            if (contacts[search]) {
+                resultDiv.innerHTML = "Phone Number: <b>" + contacts[search] + "</b>";
+            } else {
+                resultDiv.innerHTML = "<span style='color:red'>Contact Not Found</span>";     
+            }    
+        }
+    </script>
+</body>
+</html>
